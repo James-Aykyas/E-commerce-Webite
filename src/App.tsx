@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Store, ShoppingCart, User, LogOut, Package, Settings } from 'lucide-react';
+import { ShoppingCart, User, LogOut, Package, Settings } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { useAuth } from './contexts/AuthContext';
 import { useCart } from './contexts/CartContext';
@@ -122,15 +122,16 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       <header className="bg-white shadow-sm sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 bg-gray-200 font-serif text-[15px]">
+          <div className="flex items-center justify-between ">
             <button
               onClick={() => setCurrentView('shop')}
               className="flex items-center gap-3 hover:opacity-80 transition-opacity"
             >
-              <Store size={32} className="text-slate-900" />
+              <img src="/logo.png" alt="Yuji Itadori" width={65} height={65} className=' ' />
+
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">ShopSphere</h1>
+                <h1 className="text-2xl font-bold !text-[#19183B]">ShopSphere</h1>
                 <p className="text-xs text-gray-600">Premium Footwear</p>
               </div>
             </button>
@@ -140,33 +141,30 @@ function App() {
                 <>
                   <button
                     onClick={() => setCurrentView('shop')}
-                    className={`px-3 py-2 rounded-lg transition-colors ${
-                      currentView === 'shop'
-                        ? 'bg-slate-900 text-white'
-                        : 'text-gray-600 hover:bg-gray-100'
-                    }`}
+                    className={`px-3 py-2 rounded-lg transition-colors ${currentView === 'shop'
+                        ? 'bg-[#19183B] text-white'
+                        : 'text-gray-600 '
+                      }`}
                   >
                     Shop
                   </button>
                   <button
                     onClick={() => setCurrentView('orders')}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
-                      currentView === 'orders'
-                        ? 'bg-slate-900 text-white'
-                        : 'text-gray-600 hover:bg-gray-100'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${currentView === 'orders'
+                        ? 'bg-[#19183B] text-white'
+                        : 'text-[#19183B] '
+                      }`}
                   >
-                    <Package size={18} />
+                    <Package size={18} className='text-[#19183B]' />
                     Orders
                   </button>
                   {isAdmin && (
                     <button
                       onClick={() => setCurrentView('admin')}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
-                        currentView === 'admin'
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${currentView === 'admin'
                           ? 'bg-slate-900 text-white'
-                          : 'text-gray-600 hover:bg-gray-100'
-                      }`}
+                          : 'text-gray-600 '
+                        }`}
                     >
                       <Settings size={18} />
                       Admin
@@ -174,9 +172,9 @@ function App() {
                   )}
                   <button
                     onClick={() => setShowCart(true)}
-                    className="relative p-2 text-gray-600 hover:bg-gray-100 rounded-lg"
+                    className="relative p-2 text-[#19183B] rounded-lg"
                   >
-                    <ShoppingCart size={24} />
+                    <ShoppingCart size={24} className='text-[#1B3C53]'/>
                     {cartCount > 0 && (
                       <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
                         {cartCount}
@@ -193,12 +191,12 @@ function App() {
                       {profile?.full_name || 'User'}
                     </p>
                     {isAdmin && (
-                      <p className="text-xs text-slate-600 font-medium">Admin</p>
+                      <p className="text-xs text-[#19183B] font-medium">Admin</p>
                     )}
                   </div>
                   <button
                     onClick={signOut}
-                    className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg"
+                    className="p-2 text-[#19183B]  rounded-lg"
                     title="Sign Out"
                   >
                     <LogOut size={20} />
@@ -209,7 +207,7 @@ function App() {
                   onClick={() => setShowAuthModal(true)}
                   className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition-colors"
                 >
-                  <User size={18} />
+                  <User size={18} className='text-[#19183B]'/>
                   Sign In
                 </button>
               )}
